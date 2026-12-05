@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent U.S. overdose surveillance, public incident records, and overdose response resources.">
+<title>7-OH Overdose Watch</title>
+<link rel="icon" href="./pulse.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="./"><img src="./pulse.svg" alt="" width="38" height="38"><span>7-OH WATCH<small>Independent overdose surveillance</small></span></a>
+<nav aria-label="Main navigation"><a href="#incidents">Incidents</a><a href="#reports">Reports</a><a href="#methodology">Methodology</a><a href="#help">Overdose response</a></nav>
+<button id="theme" type="button" hidden>Switch theme</button>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="headline">
+<p class="eyebrow">U.S. public surveillance</p>
+<h1 id="headline">Every number<br>represents a life.</h1>
+<p class="intro">Tracking fatal opioid overdoses and documented 7-OH connections through transparent, source-linked public reporting.</p>
+<div class="actions"><a class="button primary" href="#incidents">Explore incident records</a><a class="button" href="./data/incidents.csv" download>Download CSV</a></div>
+</section>
+<aside class="urgent" aria-label="Suspected overdose"><strong>Suspect an overdose?</strong> <a href="tel:911">Call 911</a> and give naloxone if available. <a href="#help">See response steps</a>.</aside>
+<section id="dashboard">
+<div class="section-head"><div><p class="eyebrow">United States</p><h2>Surveillance dashboard</h2></div><p id="dataset-status" role="status">Loading the incident archive…</p></div>
+<div class="metrics">
+<div><span>Reported fatalities</span><strong id="fatalities">—</strong></div>
+<div><span>Incidents with a documented 7-OH link</span><strong id="linked">—</strong></div>
+<div><span>States represented</span><strong id="states">—</strong></div>
+<div><span>Planned monitoring start</span><strong>Dec. 9</strong><small>2026</small></div>
+</div>
+<div class="panel trend"><h3>Reported fatalities by incident month</h3><p>Counts reflect incidents in this archive. Partial reporting and source delays affect comparisons.</p><div id="trend">Trend data loads with the incident archive.</div></div>
+</section>
+<section id="incidents">
+<div class="section-head"><h2>Incident database</h2><a class="button" href="./data/incidents.csv" download>Download CSV</a></div>
+<p>Search public records by location, substance, or description. Each published record links to its original source.</p>
+<form id="filters" class="filters" hidden>
+<label>Search <input name="query" type="search" placeholder="Location, substance, or keyword"></label>
+<label>State <select name="state"><option value="">All states</option></select></label>
+<label>Substance <select name="substance"><option value="">All substances</option></select></label>
+<label>From date <input type="date" name="from"></label>
+<label>To date <input type="date" name="to"></label>
+<button type="reset">Clear filters</button>
+</form>
+<p id="results" role="status"></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Incident records"><table>
+<thead><tr><th scope="col">Date</th><th scope="col">Location</th><th scope="col">Fatalities</th><th scope="col">Substances</th><th scope="col">Evidence</th><th scope="col">7-OH link</th><th scope="col">Source</th></tr></thead>
+<tbody id="incident-rows"><tr><td colspan="7">Loading incident records…</td></tr></tbody>
+</table></div>
+<noscript><p>Enable JavaScript to filter the archive or <a href="./data/incidents.csv">open the incident CSV</a>.</p></noscript>
+</section>
+<div class="two-up">
+<section id="reports" class="panel"><h2>Daily reports</h2><p>Reviewed findings, including coverage notes and links to underlying evidence.</p><div id="report-list">Loading daily reports…</div></section>
+<section id="corrections" class="panel"><h2>Corrections log</h2><p>Changes to published records and reports, with dates and reasons.</p><div id="correction-list">Loading corrections…</div></section>
+</div>
+<section id="methodology" class="panel">
+<h2>Methodology</h2>
+<p>We monitor publicly reported fatal incidents involving suspected or confirmed illicit opioids across all 50 states, including cases involving fentanyl, heroin, and counterfeit pills.</p>
+<details open><summary>Evidence, classification, and deduplication</summary><p>Review original medical examiner, public health, or other attributable sources. Label a case confirmed when an authoritative source confirms opioid involvement. Label it suspected when a credible source describes a fatal suspected opioid overdose while confirmation is pending. Record when evidence explicitly documents a 7-OH connection and describe whether it concerns prior use or the incident itself. Absence of a documented link means the evidence is unknown. Compare dates, locations, counts, and source descriptions before assigning an incident ID. Keep one record per event and revise it when stronger evidence arrives.</p></details>
+<details><summary>Coverage and historical comparisons</summary><p>Dashboard totals include the fatalities reported in published confirmed and suspected records. A state is represented when at least one published record identifies it. Public reports are incomplete, geographically uneven, and often delayed. The archive cannot estimate national totals. Comparisons across the policy date need comparable definitions, reporting windows, and coverage. Changes after that date alone cannot establish a causal effect.</p><p><a href="https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm">CDC provisional overdose death counts</a></p></details>
+<details><summary>Federal policy timeline</summary><p>The DEA public-inspection order would temporarily place 7-OH and mitragynine pseudoindoxyl above specified thresholds in Schedule I upon publication. The order lists December 9, 2026 as its scheduled Federal Register publication date.</p><p><a href="https://public-inspection.federalregister.gov/2026-24914.pdf">DEA public-inspection order</a> · <a href="https://www.hhs.gov/press-room/doj-hhs-announce-temporary-schedule-i-controls-enhanced-7-oh-related-opioids.html">HHS announcement</a></p></details>
+<details><summary>Privacy and corrections</summary><p>Public records omit names, street addresses, and personal identifiers. Review changes before publication and record substantive revisions in the corrections log. The website uses no analytics, accounts, or submission forms.</p></details>
+</section>
+<section id="help" class="panel">
+<h2>Overdose response</h2>
+<p>Someone who cannot be awakened, is breathing slowly, or makes choking or gurgling sounds may be overdosing.</p>
+<ol><li><a href="tel:911">Call 911</a> immediately in the U.S.</li><li>Give naloxone if available.</li><li>Follow the dispatcher’s instructions to support breathing. Lay the person on their side to help prevent choking when appropriate.</li><li>Stay with them until emergency responders arrive.</li></ol>
+<ul class="resources"><li><a href="https://www.cdc.gov/stop-overdose/response/index.html">CDC overdose response guidance</a></li><li><a href="https://www.cdc.gov/stop-overdose/naloxone-faq/index.html">CDC naloxone guidance</a></li><li><a href="https://findtreatment.gov/">SAMHSA treatment locator</a></li><li><a href="https://www.fda.gov/consumers/consumer-updates/products-containing-7-oh-can-cause-serious-harm">FDA guidance on concentrated 7-OH products</a></li></ul>
+</section>
+</main>
+<footer class="wrap site-footer"><strong>7-OH Overdose Watch</strong><span>Independent · Open data · Nonpartisan</span><small>Version 0.1</small></footer>
+</body>
+</html>
